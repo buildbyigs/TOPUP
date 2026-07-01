@@ -1,0 +1,1435 @@
+      <!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>GASIMA RB STORE - PREMIUM EDITION</title>
+    <style>
+        /* CORE RESET & MONOCHROME VARIABLE SYSTEM */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --bg-pure: #000000;
+            --bg-deep: #050505;
+            --bg-card: #0a0a0a;
+            --bg-card-hover: #121212;
+            --bg-input: #080808;
+            --text-primary: #ffffff;
+            --text-secondary: #777777;
+            --border-fluid: 1px solid rgba(255, 255, 255, 0.1);
+            --radius-extreme: 24px;
+            --radius-smooth: 16px;
+            --radius-button: 12px;
+            --transition-fluid: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        body {
+            background: var(--bg-pure);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* STRICT MONOCHROME GRADIENT BACKGROUND LAYER */
+        .bg-gradient-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 50% 50%, #111111 0%, #000000 100%);
+            z-index: -3;
+        }
+
+        .bg-gradient-animation {
+            position: fixed;
+            top: -50%; left: -50%; width: 200%; height: 200%;
+            background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.04) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 70%, rgba(255,255,255,0.02) 0%, transparent 50%);
+            animation: rotateGradient 30s linear infinite;
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        @keyframes rotateGradient {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* SCROLLBAR */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-pure); }
+        ::-webkit-scrollbar-thumb { background: #222; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #444; }
+
+        .hidden { display: none !important; }
+        .flex-center { display: flex; justify-content: center; align-items: center; }
+        
+        .robux-icon {
+            width: 18px; height: 18px; vertical-align: middle;
+            margin-right: 4px; object-fit: cover; border-radius: 4px;
+            filter: grayscale(100%) brightness(1.2);
+        }
+
+        .discount-badge {
+            position: absolute; top: 12px; left: 12px;
+            background: #ffffff; color: #000000;
+            font-size: 0.65rem; font-weight: 900; padding: 4px 10px;
+            border-radius: 20px; text-transform: uppercase;
+            box-shadow: 0 4px 12px rgba(255,255,255,0.2); z-index: 2;
+            letter-spacing: 0.5px;
+        }
+
+        /* TOAST NOTIFICATION SYSTEM */
+        #toast-container {
+            position: fixed; top: 20px; right: 20px; z-index: 99999;
+            display: flex; flex-direction: column; gap: 10px; max-width: 350px; width: 100%;
+        }
+        .toast-card {
+            background: rgba(10, 10, 10, 0.9); border: var(--border-fluid);
+            color: #fff; padding: 16px 20px; border-radius: var(--radius-smooth);
+            font-size: 0.85rem; font-weight: 600; line-height: 1.4;
+            backdrop-filter: blur(15px); box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transform: translateX(120%); animation: slideInToast 0.3s forwards;
+            border-left: 4px solid #fff;
+        }
+        @keyframes slideInToast { to { transform: translateX(0); } }
+
+        /* BUTTONS */
+        .btn-modern {
+            background: #ffffff; color: #000000; border: none;
+            padding: 16px 28px; font-size: 0.9rem; font-weight: 800;
+            border-radius: var(--radius-button); cursor: pointer;
+            transition: var(--transition-fluid); display: inline-flex;
+            align-items: center; justify-content: center; gap: 10px;
+            text-transform: uppercase; letter-spacing: 1px;
+            box-shadow: 0 4px 20px rgba(255,255,255,0.05);
+        }
+        .btn-modern:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(255,255,255,0.2); background: #f5f5f5; }
+        .btn-modern:active { transform: translateY(1px); }
+
+        .btn-modern-secondary {
+            background: transparent; color: var(--text-primary);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 16px 28px; font-size: 0.9rem; font-weight: 700;
+            border-radius: var(--radius-button); cursor: pointer;
+            transition: var(--transition-fluid); display: inline-flex;
+            align-items: center; justify-content: center;
+            text-transform: uppercase; letter-spacing: 1px;
+        }
+        .btn-modern-secondary:hover { background: rgba(255, 255, 255, 0.08); border-color: #ffffff; }
+
+        .btn-danger {
+            background: transparent; color: #888888; border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 12px 24px; font-size: 0.85rem; font-weight: 700;
+            border-radius: var(--radius-button); cursor: pointer;
+            transition: var(--transition-fluid); width: 100%; margin-top: 15px; text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .btn-danger:hover { background: rgba(255, 0, 0, 0.05); border-color: rgba(255,0,0,0.3); color: #ff4444; }
+
+        /* LOADING SCREEN */
+        #loading-screen {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #000000; z-index: 99999; flex-direction: column; padding: 20px; overflow: hidden;
+        }
+        .video-loading-bg {
+            position: absolute; top: 50%; left: 50%; width: 100%; height: 100%;
+            transform: translate(-50%, -50%);
+            opacity: 0.25; z-index: 1; filter: grayscale(100%); object-fit: cover;
+        }
+        .loading-container { text-align: center; z-index: 10; position: relative; width: 100%; max-width: 400px; }
+        .loading-logo {
+            font-size: 2.4rem; font-weight: 900; letter-spacing: 6px;
+            margin-bottom: 40px; text-transform: uppercase;
+            color: #ffffff; text-shadow: 0 0 30px rgba(255,255,255,0.3);
+        }
+        .loading-bar-wrapper {
+            width: 100%; height: 4px; background: rgba(255,255,255,0.08);
+            border-radius: 20px; overflow: hidden; margin: 0 auto 24px auto;
+        }
+        .loading-bar-core {
+            width: 0%; height: 100%; background: #ffffff;
+            box-shadow: 0 0 20px #ffffff; border-radius: 20px;
+            transition: width 0.05s linear;
+        }
+        .loading-subtext { font-size: 0.75rem; color: #666666; letter-spacing: 3px; text-transform: uppercase; font-weight: 700; }
+
+        /* LOGIN SCREEN */
+        #login-screen { display: flex; justify-content: center; align-items: center; padding: 20px; background: var(--bg-pure); min-height: 100vh; }
+        .login-card-fluid {
+            background: var(--bg-card); border: var(--border-fluid);
+            width: 100%; max-width: 450px; padding: 45px 35px;
+            border-radius: var(--radius-extreme); box-shadow: 0 30px 70px rgba(0,0,0,0.8);
+        }
+        .login-card-fluid h2 { font-size: 1.8rem; font-weight: 900; letter-spacing: -0.5px; margin-bottom: 12px; text-transform: uppercase; }
+        .login-card-fluid p { color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6; margin-bottom: 35px; }
+        
+        .input-group-modern { margin-bottom: 25px; position: relative; }
+        .input-group-modern label { display: block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--text-secondary); margin-bottom: 12px; }
+        .input-core {
+            width: 100%; background: var(--bg-input); border: var(--border-fluid);
+            padding: 16px 20px; color: var(--text-primary); font-size: 1rem; font-weight: 600;
+            border-radius: var(--radius-smooth); transition: var(--transition-fluid);
+        }
+        .input-core:focus { outline: none; border-color: #ffffff; background: #0c0c0c; box-shadow: 0 0 20px rgba(255,255,255,0.05); }
+
+        /* SUGGESTION USERNAME SYSTEM */
+        .username-suggestions {
+            display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; min-height: 25px;
+        }
+        .suggestion-badge {
+            background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+            color: #aaa; font-size: 0.8rem; padding: 6px 14px; border-radius: 20px;
+            cursor: pointer; transition: var(--transition-fluid); font-weight: 600;
+        }
+        .suggestion-badge:hover { background: #ffffff; color: #000000; border-color: #ffffff; }
+
+        /* MODALS */
+        .system-modal {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.92); z-index: 5000; padding: 20px;
+            display: flex; justify-content: center; align-items: center; backdrop-filter: blur(20px);
+        }
+        .modal-body-fluid {
+            background: var(--bg-card); border: var(--border-fluid); width: 100%;
+            max-width: 500px; max-height: 85vh; overflow-y: auto; padding: 40px 30px;
+            border-radius: var(--radius-extreme); box-shadow: 0 40px 80px rgba(0,0,0,0.9);
+        }
+        .modal-body-fluid.center-text { text-align: center; }
+        .modal-body-fluid h3 { font-size: 1.4rem; font-weight: 900; margin-bottom: 24px; border-bottom: var(--border-fluid); padding-bottom: 16px; text-transform: uppercase; letter-spacing: 0.5px; }
+        
+        /* DROPDOWN POPUP MENU */
+        .ai-frame-popup {
+            position: absolute; background: #0a0a0a; border: var(--border-fluid);
+            border-radius: var(--radius-smooth); padding: 20px; z-index: 1005;
+            width: 240px; box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+            top: 60px; right: 20px; display: none; text-align: left;
+            backdrop-filter: blur(20px);
+        }
+        .ai-frame-popup a {
+            display: block; text-decoration: none; color: #000; background: #fff;
+            padding: 12px; text-align: center; border-radius: 8px; font-weight: 800;
+            font-size: 0.85rem; margin-top: 12px; transition: var(--transition-fluid);
+            text-transform: uppercase; letter-spacing: 0.5px;
+        }
+        .ai-frame-popup a:hover { background: #e5e5e5; transform: translateY(-1px); }
+        .ai-frame-link-secondary {
+            display: block; text-decoration: none; color: #888; text-align: center;
+            font-size: 0.75rem; margin-top: 14px; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 0.5px; transition: var(--transition-fluid);
+        }
+        .ai-frame-link-secondary:hover { color: #fff; }
+
+        .handbook-step { margin-bottom: 24px; }
+        .handbook-step h4 { font-size: 1rem; font-weight: 800; color: var(--text-primary); margin-bottom: 10px; text-transform: uppercase; }
+        .handbook-step p { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6; font-weight: 500; }
+
+        .brand-icon-box {
+            width: 74px; height: 74px; border-radius: 50%;
+            display: flex; justify-content: center; align-items: center; margin: 0 auto 24px auto;
+            background: #111111; border: 1px solid #333333; box-shadow: 0 10px 30px rgba(255,255,255,0.03);
+        }
+        .brand-icon-box svg { width: 36px; height: 36px; fill: #ffffff; }
+
+        .copy-input-row {
+            display: flex; background: #050505; border-radius: var(--radius-button);
+            padding: 8px; margin: 24px 0; border: 1px solid rgba(255,255,255,0.15);
+        }
+        .tag-input { background: transparent; border: none; color: #fff; padding: 12px; font-size: 1rem; width: 100%; font-weight: 800; text-align: center; letter-spacing: 1px; }
+        .tag-input:focus { outline: none; }
+        .btn-copy-action { background: #ffffff; color: #000000; border: none; padding: 0 24px; border-radius: 8px; font-weight: 800; cursor: pointer; text-transform: uppercase; font-size: 0.8rem; transition: var(--transition-fluid); }
+        .btn-copy-action:hover { background: #e5e5e5; }
+
+        /* HEADER & NAVIGATION */
+        header { background: rgba(0, 0, 0, 0.85); border-bottom: var(--border-fluid); position: sticky; top: 0; z-index: 1000; backdrop-filter: blur(30px); }
+        .nav-wrapper { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 18px 20px; position: relative; }
+        .brand-logo { font-size: 1.25rem; font-weight: 900; letter-spacing: 2.5px; text-transform: uppercase; }
+        .right-nav-container { display: flex; align-items: center; gap: 15px; }
+        
+        .social-btn-trigger {
+            width: 42px; height: 42px; background: transparent; border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 50%; display: flex; justify-content: center; align-items: center;
+            cursor: pointer; transition: var(--transition-fluid);
+        }
+        .social-btn-trigger:hover { background: #ffffff; border-color: #ffffff; transform: translateY(-1px); }
+        .social-btn-trigger:hover svg { fill: #000000; }
+        .social-btn-trigger svg { width: 18px; height: 18px; fill: #ffffff; transition: var(--transition-fluid); }
+
+        /* MOBILE BOTTOM DOCK NAVIGATION */
+        .mobile-nav-dock {
+            position: fixed; bottom: 0; left: 0; width: 100%;
+            background: rgba(5, 5, 5, 0.92); border-top: var(--border-fluid);
+            backdrop-filter: blur(30px); z-index: 999; display: flex;
+            justify-content: space-around; padding: 16px 10px calc(16px + env(safe-area-inset-bottom));
+        }
+        .dock-item {
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            color: #444444; font-size: 0.7rem; font-weight: 800; text-transform: uppercase;
+            letter-spacing: 1px; gap: 6px; transition: var(--transition-fluid); cursor: pointer; flex: 1;
+        }
+        .dock-item svg { width: 22px; height: 22px; fill: #444444; transition: var(--transition-fluid); }
+        .dock-item.active { color: #ffffff; }
+        .dock-item.active svg { fill: #ffffff; transform: translateY(-2px); filter: drop-shadow(0 0 8px rgba(255,255,255,0.6)); }
+
+        .viewport-container { max-width: 1100px; width: 100%; margin: 0 auto; padding: 30px 20px 140px 20px; flex: 1; }
+
+        /* ADS SLIDER SYSTEM */
+        .ad-slider-container {
+            width: 100%; height: 200px; background: #000000;
+            border-radius: var(--radius-extreme); overflow: hidden;
+            margin-bottom: 30px; position: relative; border: var(--border-fluid);
+            box-shadow: 0 15px 35px rgba(255,255,255,0.03);
+        }
+        .ad-slide {
+            width: 100%; height: 100%; position: absolute; top: 0; left: 0;
+            opacity: 0; transition: opacity 0.8s ease-in-out; object-fit: cover; filter: grayscale(100%) contrast(1.1);
+        }
+        .ad-slide.active-ad { opacity: 1; z-index: 2; }
+        .ad-badge {
+            position: absolute; top: 18px; right: 18px; background: rgba(0,0,0,0.85);
+            border: 1px solid rgba(255,255,255,0.3); color: #ffffff; font-size: 0.6rem; font-weight: 900;
+            padding: 5px 12px; border-radius: 12px; z-index: 5; text-transform: uppercase; backdrop-filter: blur(5px);
+            letter-spacing: 1px;
+        }
+
+        /* ANNOUNCEMENT */
+        .slot-announcement {
+            background: var(--bg-card); border: var(--border-fluid);
+            border-radius: var(--radius-smooth); padding: 16px 20px; margin-bottom: 35px;
+            display: flex; align-items: center; overflow: hidden;
+        }
+        .slot-tag {
+            background: #ffffff; color: #000000; font-size: 0.75rem; font-weight: 900;
+            padding: 6px 14px; border-radius: 8px; text-transform: uppercase; margin-right: 18px; flex-shrink: 0;
+            letter-spacing: 0.5px;
+        }
+        .slot-marquee-box { overflow: hidden; width: 100%; position: relative; }
+        .slot-marquee-text {
+            white-space: nowrap; display: inline-block; animation: textLoop 25s linear infinite;
+            font-size: 0.85rem; color: #999999; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;
+        }
+        @keyframes textLoop { 0% { transform: translate3d(100%, 0, 0); } 100% { transform: translate3d(-100%, 0, 0); } }
+
+        /* VIEWPORT LAYOUT */
+        .view-grid-home { display: grid; grid-template-columns: 1fr; gap: 30px; }
+        @media (min-width: 850px) { .view-grid-home { grid-template-columns: 1.6fr 1fr; } }
+
+        .card-fluid-modern {
+            background: var(--bg-card); border: var(--border-fluid);
+            border-radius: var(--radius-extreme); padding: 35px 30px;
+            position: relative; overflow: hidden; margin-bottom: 30px;
+        }
+        .card-fluid-modern h2 { font-size: 1.4rem; font-weight: 900; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 24px; border-bottom: var(--border-fluid); padding-bottom: 14px; }
+
+        /* HOME PROFILE COMPONENT */
+        .home-profile-card {
+            display: flex; align-items: center; gap: 24px; background: rgba(255,255,255,0.02);
+            border: var(--border-fluid); padding: 24px; border-radius: var(--radius-smooth); margin-bottom: 30px;
+        }
+        .pfp-frame {
+            width: 76px; height: 76px; border-radius: 50%; overflow: hidden;
+            border: 2px solid #ffffff; flex-shrink: 0; box-shadow: 0 0 15px rgba(255,255,255,0.1);
+        }
+        .pfp-frame img { width: 100%; height: 100%; object-fit: cover; }
+        .pfp-details h3 { font-size: 1.4rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.5px; }
+        .pfp-details p { font-size: 0.8rem; color: var(--text-secondary); font-weight: 800; text-transform: uppercase; margin-top: 5px; letter-spacing: 1px; }
+
+        .rate-container-fluid { background: #0d0d0d; border-radius: var(--radius-smooth); padding: 24px; margin-bottom: 25px; border-left: 4px solid #ffffff; border: var(--border-fluid); border-left: 4px solid #fff; }
+        .rate-container-fluid h3 { font-size: 1.7rem; font-weight: 900; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+        .rate-container-fluid p { font-size: 0.85rem; color: var(--text-secondary); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+
+        .guide-step-row { display: flex; gap: 18px; align-items: flex-start; margin-bottom: 20px; }
+        .guide-step-number {
+            width: 28px; height: 28px; background: #ffffff; color: #000000;
+            border-radius: 50%; font-size: 0.85rem; font-weight: 900;
+            flex-shrink: 0; display: flex; justify-content: center; align-items: center;
+        }
+        .guide-step-text { font-size: 0.9rem; line-height: 1.6; color: var(--text-secondary); font-weight: 500; }
+        .guide-step-text strong { color: #ffffff; font-weight: 800; }
+
+        /* SUB-NAV UTK KATALOG */
+        .catalog-subnav {
+            display: flex; gap: 12px; margin-bottom: 30px; border-bottom: var(--border-fluid); padding-bottom: 16px; overflow-x: auto;
+        }
+        .subnav-btn {
+            background: transparent; color: #444444; border: none; font-size: 0.9rem; font-weight: 800;
+            text-transform: uppercase; letter-spacing: 1px; padding: 12px 24px; cursor: pointer;
+            transition: var(--transition-fluid); white-space: nowrap; border-radius: 8px;
+        }
+        .subnav-btn.active { color: #fff; background: rgba(255,255,255,0.08); }
+
+        /* PACKAGES HORIZONTAL SCROLL */
+        .horizontal-scroll-container {
+            display: flex; gap: 16px; overflow-x: auto; padding: 10px 4px 28px 4px;
+            scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+        }
+        .horizontal-scroll-container .product-preset-card {
+            flex: 0 0 180px; scroll-snap-align: start; margin-bottom: 0;
+        }
+
+        .dash-profile-row { border-bottom: var(--border-fluid); padding-bottom: 24px; margin-bottom: 24px; }
+        .dash-profile-row h4 { font-size: 1.25rem; font-weight: 900; letter-spacing: 1px; text-transform: uppercase; }
+        .dash-profile-row span { font-size: 0.75rem; color: #555555; text-transform: uppercase; letter-spacing: 2px; display: block; margin-top: 6px; font-weight: 700; }
+        
+        .dash-metric-row { display: flex; justify-content: space-between; margin-bottom: 16px; font-size: 0.9rem; }
+        .dash-metric-label { color: var(--text-secondary); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+        .dash-metric-val { font-weight: 800; color: #ffffff; }
+        
+        .dash-order-box {
+            background: #080808; border: 1px dashed rgba(255,255,255,0.15);
+            border-radius: var(--radius-smooth); padding: 20px; margin-top: 20px; font-size: 0.85rem; line-height: 1.6; color: #aaaaaa;
+        }
+
+        .inputs-flex-row { display: grid; grid-template-columns: 1fr; gap: 24px; margin-bottom: 24px; }
+        @media (min-width: 600px) { .inputs-flex-row { grid-template-columns: 1fr 1fr; } }
+        
+        .live-calc-display { background: #080808; border: 1px solid rgba(255,255,255,0.15); padding: 20px; border-radius: var(--radius-smooth); font-size: 1rem; margin-bottom: 30px; text-align: center; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; }
+
+        .catalog-sub-title { font-size: 1.2rem; font-weight: 900; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 24px; margin-top: 20px; border-left: 5px solid #fff; padding-left: 14px; }
+
+        .product-preset-card {
+            background: var(--bg-card); border: var(--border-fluid); border-radius: var(--radius-smooth);
+            padding: 30px 20px; text-align: center; cursor: pointer; transition: var(--transition-fluid);
+            position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center;
+        }
+        .product-preset-card:hover { border-color: rgba(255,255,255,0.6); transform: translateY(-4px); background: #0e0e0e; }
+        .product-preset-card.selected { border-color: #ffffff; background: #151515; box-shadow: 0 0 30px rgba(255,255,255,0.08); }
+        .preset-robux-title { font-size: 1.4rem; font-weight: 900; margin-bottom: 8px; margin-top: 18px; display: flex; align-items: center; justify-content: center; }
+        .preset-price-sub { font-size: 0.8rem; color: #888888; font-weight: 700; letter-spacing: 0.5px; }
+
+        /* EXCLUSIVE ASSETS */
+        .asset-instruction-card { background: #080808; border: 1px solid rgba(255,255,255,0.15); border-radius: var(--radius-smooth); padding: 24px; margin-bottom: 30px; }
+        .asset-instruction-card h4 { font-size: 1rem; font-weight: 900; color: #ffffff; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .asset-instruction-card p { font-size: 0.85rem; color: #aaaaaa; line-height: 1.6; font-weight: 500; }
+
+        .exclusive-assets-grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
+        @media (min-width: 700px) { .exclusive-assets-grid { grid-template-columns: repeat(2, 1fr); } }
+        
+        .asset-item-card { background: var(--bg-card); border: var(--border-fluid); border-radius: var(--radius-extreme); overflow: hidden; transition: var(--transition-fluid); }
+        .asset-item-card:hover { transform: translateY(-4px); border-color: #ffffff; }
+        .asset-img-frame { width: 100%; height: 190px; background: #000; position: relative; }
+        .asset-img-frame img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%) contrast(1.1); }
+        .asset-card-details { padding: 30px 24px; text-align: center; }
+        .asset-card-title { font-size: 1.2rem; font-weight: 900; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px; }
+        .asset-card-price { font-size: 1.3rem; font-weight: 900; color: #ffffff; margin-bottom: 24px; letter-spacing: 0.5px; }
+
+        /* PROFESSIONAL RECEIPT DESIGN */
+        .receipt-ticket {
+            background: #ffffff; color: #000000; padding: 35px 25px; font-family: 'Courier New', Courier, monospace;
+            border-radius: 4px; box-shadow: 0 15px 40px rgba(255,255,255,0.05); margin-bottom: 25px; position: relative;
+        }
+        .receipt-ticket::after {
+            content: ''; position: absolute; bottom: -10px; left: 0; width: 100%; height: 10px;
+            background: linear-gradient(-45deg, transparent 5px, #ffffff 5px), linear-gradient(45deg, transparent 5px, #ffffff 5px);
+            background-size: 10px 10px;
+        }
+        .receipt-header { text-align: center; margin-bottom: 24px; border-bottom: 2px dashed #000000; padding-bottom: 18px; }
+        .receipt-header h4 { font-size: 1.3rem; font-weight: 900; font-family: inherit; letter-spacing: 0.5px; }
+        .receipt-header p { font-size: 0.75rem; margin-top: 6px; font-family: inherit; font-weight: 700; }
+        .receipt-line { display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 0.85rem; font-family: inherit; font-weight: 700; }
+        .receipt-line.total-line { border-top: 2px dashed #000000; padding-top: 18px; margin-top: 18px; font-size: 1.15rem; font-weight: 900; }
+
+        /* INVOICE CONFIRMATION */
+        .confirmation-box-fluid { background: var(--bg-card); border: var(--border-fluid); border-radius: var(--radius-extreme); padding: 45px 35px; max-width: 650px; margin: 0 auto; box-shadow: 0 30px 60px rgba(0,0,0,0.6); }
+        .invoice-row-line { display: flex; justify-content: space-between; padding: 18px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.08); font-size: 0.95rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+        .invoice-row-line.grand-total { font-size: 1.45rem; font-weight: 900; border-bottom: none; padding-top: 28px; }
+        
+        .gamepass-notice-card { background: #080808; border: 1px solid rgba(255,255,255,0.15); border-radius: var(--radius-smooth); padding: 28px; margin-bottom: 35px; margin-top: 30px; text-align: center; }
+        .gamepass-notice-card h4 { font-size: 1.1rem; font-weight: 900; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 1px; }
+        .gamepass-notice-card p { font-size: 0.85rem; color: #aaaaaa; line-height: 1.6; margin-bottom: 18px; font-weight: 500; }
+        
+        .exact-nominal-display { background: #ffffff; color: #000000; padding: 20px; font-size: 1.5rem; font-weight: 900; border-radius: var(--radius-button); letter-spacing: 1px; box-shadow: 0 10px 25px rgba(255,255,255,0.15); }
+        .critical-warning-note { color: #ffffff; font-size: 0.8rem; font-weight: 800; line-height: 1.5; margin-top: 18px; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 14px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+        /* PAYMENT */
+        .payment-box-fluid { background: var(--bg-card); border: var(--border-fluid); border-radius: var(--radius-extreme); padding: 45px 35px; max-width: 520px; margin: 0 auto; text-align: center; }
+        .qris-graphic-container { width: 270px; height: 270px; background: #ffffff; margin: 28px auto; padding: 18px; border-radius: var(--radius-smooth); box-shadow: 0 0 20px rgba(255,255,255,0.1); }
+        .qris-graphic-container img { width: 100%; height: 100%; object-fit: contain; filter: grayscale(100%); }
+        .payment-invoice-amount { font-size: 2.2rem; font-weight: 900; margin: 12px 0 32px 0; letter-spacing: 1px; }
+
+        /* LAPOR KENDALA / TERMINAL REPORT */
+        .textarea-modern { width: 100%; height: 170px; background: var(--bg-input); border: var(--border-fluid); border-radius: var(--radius-smooth); padding: 20px; color: var(--text-primary); font-size: 1rem; font-weight: 600; resize: none; margin-bottom: 25px; font-family: inherit; transition: var(--transition-fluid); }
+        .textarea-modern:focus { outline: none; border-color: #ffffff; background: #0c0c0c; }
+
+        footer { text-align: center; font-size: 0.8rem; font-weight: 800; color: #444444; padding: 35px; border-top: var(--border-fluid); margin-top: auto; text-transform: uppercase; letter-spacing: 2px; }
+    </style>
+    <!-- library HTML2CANVAS untuk mendownload struk asli profesional -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+
+    <div class="bg-gradient-overlay"></div>
+    <div class="bg-gradient-animation"></div>
+    <audio id="core-audio-player" preload="auto"></audio>
+    
+    <!-- TOAST IN-APP CONTAINER SYSTEM -->
+    <div id="toast-container"></div>
+    
+    <!-- 1. VIDEO LOADING FRAME EXACTLY 16 SECONDS PRECISION -->
+    <div id="loading-screen" class="flex-center">
+        <video class="video-loading-bg" src="loading.mp4" autoplay loop muted playsinline></video>
+        <div class="loading-container">
+            <div class="loading-logo">WELCOME TO GASIMA TP</div>
+            <div class="loading-bar-wrapper">
+                <div id="loading-bar-core" class="loading-bar-core"></div>
+            </div>
+            <div id="loading-text-node" class="loading-subtext">sinkronisasi database pusat..</div>
+        </div>
+    </div>
+
+    <!-- 2. REGISTRATION FRAME -->
+    <div id="login-screen" class="hidden">
+        <div class="login-card-fluid">
+            <h2>Registrasi Node</h2>
+            <p>Sinkronisasi identitas panggilan Anda ke dalam database lokal sistem Gasima RB Store.</p>
+            <div class="input-group-modern">
+                <label for="reg-user-name">Identitas Pengguna</label>
+                <input type="text" id="reg-user-name" class="input-core" placeholder="Masukkan ID / Nama Panggilan..." autocomplete="off" maxlength="30">
+            </div>
+            <button id="btn-execute-login" class="btn-modern" style="width: 100%;">Akses Sistem</button>
+        </div>
+    </div>
+
+    <!-- 3. HANDBOOK MODAL -->
+    <div id="instruction-modal" class="system-modal hidden">
+        <div class="modal-body-fluid">
+            <h3>Panduan Protokol Transaksi</h3>
+            <div class="handbook-step">
+                <h4>1. Sistem Gamepass Semudah Senyum</h4>
+                <p>Distribusi Robux diproses lewat item Gamepass milikmu sendiri. 100% aman tanpa minta sandi akun rahasiamu!</p>
+            </div>
+            <div class="handbook-step">
+                <h4>2. Kamu Terima Bersih, Pajak Kami Urus</h4>
+                <p>Roblox memotong pajak 30%, tapi tenang aja, kalkulator pintar kita otomatis nambahin hitungannya biar Robux yang masuk tetap pas sesuai orderan.</p>
+            </div>
+            <div class="handbook-step">
+                <h4>3. Diskon Otomatis 2% Sepanjang Hari</h4>
+                <p>Nggak perlu kode promo ribet. Tiap item yang kamu pilih langsung dipotong harganya 2% secara instan!</p>
+            </div>
+            <button id="btn-dismiss-handbook" class="btn-modern" style="width: 100%; margin-top: 20px;">Siap, Gas Belanja!</button>
+        </div>
+    </div>
+
+    <!-- DISCORD SYSTEM MODAL -->
+    <div id="discord-modal" class="system-modal hidden">
+        <div class="modal-body-fluid center-text">
+            <div class="brand-icon-box">
+                <svg viewBox="0 0 127.14 96.36"><path d="M107.7,8.07A105.15,105.15,0,0,0,77.26,0a77.19,77.19,0,0,0-3.3,6.83A96.67,96.67,0,0,0,53.22,6.83,77.19,77.19,0,0,0,49.88,0,105.15,105.15,0,0,0,19.44,8.07C3.66,31.58-1.92,54.47,1,77.06A107.4,107.4,0,0,0,32,96.36a77.7,77.7,0,0,0,6.63-10.85,68.43,68.43,0,0,1-10.5-5c.9-.65,1.76-1.34,2.58-2a76.69,76.69,0,0,0,72.82,0c.82.71,1.68,1.4,2.58,2a68.4,68.4,0,0,1-10.5,5,77.7,77.7,0,0,0,6.63,10.85,107.4,107.4,0,0,0,31-19.3C129.17,48.2,122.56,25.63,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53S36.18,40.36,42.45,40.36,53.83,46,53.83,53,48.72,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.24,60,73.24,53S78.41,40.36,84.69,40.36,96.07,46,96.07,53,91,65.69,84.69,65.69Z"/></svg>
+            </div>
+            <h4 style="font-size: 1.2rem; font-weight: 900; margin-bottom: 8px; text-transform: uppercase;">Server Discord Node</h4>
+            <p style="font-size: 0.85rem; color: #888; line-height: 1.5;">Salin ID Admin untuk verifikasi identitas jaringan Gasima Store.</p>
+            <div class="copy-input-row">
+                <input type="text" id="discord-tag-field" class="tag-input" value="ikiyxsdd" readonly>
+                <button id="btn-copy-discord-action" class="btn-copy-action">Salin</button>
+            </div>
+            <button id="btn-close-discord-modal" class="btn-modern-secondary" style="width: 100%;">Tutup Terminal</button>
+        </div>
+    </div>
+
+    <!-- WA CHANNEL MODAL SYSTEM -->
+    <div id="wa-modal" class="system-modal hidden">
+        <div class="modal-body-fluid center-text">
+            <div class="brand-icon-box">
+                <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>
+            </div>
+            <h4 style="font-size: 1.2rem; font-weight: 900; margin-bottom: 8px; text-transform: uppercase;">Broadcast Channel</h4>
+            <p style="font-size: 0.9rem; color: #888; line-height: 1.6; margin-bottom: 25px;">
+                Mampir ke WhatsApp Channel IKIYGASIMA STORE yuk, biar nggak ketinggalan info bagi-bagi Robux gratis rutin!
+            </p>
+            <button id="btn-goto-wa-channel" class="btn-modern" style="width: 100%; margin-bottom: 15px;">Hubungkan Jaringan</button>
+            <button id="btn-close-wa-modal" class="btn-modern-secondary" style="width: 100%;">Nanti Dulu</button>
+        </div>
+    </div>
+
+    <!-- MAIN APPLICATION WORKSPACE FRAME -->
+    <div id="main-application-frame" class="hidden">
+        <header>
+            <div class="nav-wrapper">
+                <div class="brand-logo">GASIMA TOP UP RB</div>
+                <div class="right-nav-container">
+                    <div id="trigger-wa-popup" class="social-btn-trigger">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+                    </div>
+                    <div id="trigger-discord-popup" class="social-btn-trigger">
+                        <svg viewBox="0 0 127.14 96.36"><path d="M107.7,8.07A105.15,105.15,0,0,0,77.26,0a77.19,77.19,0,0,0-3.3,6.83A96.67,96.67,0,0,0,53.22,6.83,77.19,77.19,0,0,0,49.88,0,105.15,105.15,0,0,0,19.44,8.07C3.66,31.58-1.92,54.47,1,77.06A107.4,107.4,0,0,0,32,96.36a77.7,77.7,0,0,0,6.63-10.85,68.43,68.43,0,0,1-10.5-5c.9-.65,1.76-1.34,2.58-2a76.69,76.69,0,0,0,72.82,0c.82.71,1.68,1.4,2.58,2a68.4,68.4,0,0,1-10.5,5,77.7,77.7,0,0,0,6.63,10.85,107.4,107.4,0,0,0,31-19.3C129.17,48.2,122.56,25.63,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53S36.18,40.36,42.45,40.36,53.83,46,53.83,53,48.72,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.24,60,73.24,53S78.41,40.36,84.69,40.36,96.07,46,96.07,53,91,65.69,84.69,65.69Z"/></svg>
+                    </div>
+                    <div id="trigger-toggle-more" class="social-btn-trigger">
+                        <svg viewBox="0 0 24 24" style="width:20px; height:20px;"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+                    </div>
+                    
+                    <!-- ECOSYSTEM EXTENSION POPUP FRAME -->
+                    <div id="ai-frame-dropdown" class="ai-frame-popup">
+                        <span style="font-size:0.7rem; color:#666; font-weight:800; text-transform:uppercase; display:block; margin-bottom:8px;">Ekosistem Gasima</span>
+                        <p style="font-size:0.8rem; color:#fff; line-height:1.4;">Butuh asisten pintar atau belanja produk game lain?</p>
+                        <a href="https://webstoreigs.github.io/AI-GASIMA_CORE/" target="_blank">Klik ke AI GASIMA</a>
+                        <a href="https://webstoreigs.github.io/GASIMA-STORE/#etalase_sec" target="_blank" class="ai-frame-link-secondary">Produk Gasima Lainnya</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- DOCK MOBILE SYSTEM NAVIGATION -->
+        <div class="mobile-nav-dock">
+            <div class="dock-item active" id="dock-home">
+                <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+                <span>Beranda</span>
+            </div>
+            <div class="dock-item" id="dock-katalog">
+                <svg viewBox="0 0 24 24"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H8V4h12v12z"/></svg>
+                <span>Katalog</span>
+            </div>
+            <div class="dock-item" id="dock-lapor">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+                <span>Terminal</span>
+            </div>
+        </div>
+
+        <div class="viewport-container">
+            
+            <!-- ADS ROTATOR SYSTEM -->
+            <div class="ad-slider-container">
+                <div class="ad-badge">Promosi Sistem</div>
+                <img src="iklan1.jpeg" class="ad-slide active-ad" alt="Promo 1">
+                <img src="iklan2.jpeg" class="ad-slide" alt="Promo 2">
+                <img src="iklan3.jpeg" class="ad-slide" alt="Promo 3">
+            </div>
+
+            <!-- GLOBAL INFO BANNER ANNOUNCEMENT -->
+            <div class="slot-announcement">
+                <div class="slot-tag">Info Global</div>
+                <div class="slot-marquee-box">
+                    <div class="slot-marquee-text">Jaringan server berjalan stabil. Sistem top-up amanah bergaransi 100%. Refund instan jika terdeteksi anomali. Mode diskon 2% diaktifkan secara global.</div>
+                </div>
+            </div>
+
+            <!-- PANEL 1: HOME PANEL -->
+            <div id="panel-home" class="panel-layer-core">
+                <div class="home-profile-card">
+                    <div class="pfp-frame"><img src="pfp.jpeg" alt="Profile Picture"></div>
+                    <div class="pfp-details">
+                        <h3 id="home-display-name">Guest Node</h3>
+                        <p>User Verified Access</p>
+                    </div>
+                </div>
+
+                <div class="view-grid-home">
+                    <div class="guide-column">
+                        <div class="card-fluid-modern">
+                            <h2>Indeks Tukar Nilai</h2>
+                            <div class="rate-container-fluid">
+                                <h3>1 <img src="robux.jpeg" class="robux-icon" alt="R$"> = IDR 150</h3>
+                                <p>Limitasi Order Minimal: 25 R$</p>
+                            </div>
+                            <p style="color: #999; font-size: 0.9rem; line-height: 1.7; font-weight: 500;">
+                                Sistem packing robux otomatis dengan proteksi layer paling aman. Tidak meminta kata sandi akun Roblox kamu sama sekali! Aman dan legalitas terjamin.
+                            </p>
+                        </div>
+
+                        <div class="card-fluid-modern">
+                            <h2>Langkah Gampang Belanja</h2>
+                            <div class="guide-step-row">
+                                <div class="guide-step-number">1</div>
+                                <div class="guide-step-text">Buka menu <strong>Katalog</strong> di navigasi bawah halaman.</div>
+                            </div>
+                            <div class="guide-step-row">
+                                <div class="guide-step-number">2</div>
+                                <div class="guide-step-text">Pilih nominal target impianmu (Harga otomatis dipotong 2%).</div>
+                            </div>
+                            <div class="guide-step-row">
+                                <div class="guide-step-number">3</div>
+                                <div class="guide-step-text">Isi <strong>Username Roblox</strong> tujuan pengiriman dengan benar.</div>
+                            </div>
+                            <div class="guide-step-row">
+                                <div class="guide-step-number">4</div>
+                                <div class="guide-step-text">Samakan harga Gamepass di profil Roblox kamu sesuai panduan kalkulator pajak otomatis (+30%).</div>
+                            </div>
+                            <div class="guide-step-row">
+                                <div class="guide-step-number">5</div>
+                                <div class="guide-step-text">Scan kode QRIS, selesaikan pembayaran, lalu tinggal klik tombol untuk kirim otomatis ke admin WhatsApp!</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-column">
+                        <div class="card-fluid-modern">
+                            <div class="dash-profile-row">
+                                <h4 id="client-profile-name">NODE: OFFLINE</h4>
+                                <span>Status Komunikasi: Terhubung</span>
+                            </div>
+                            <div style="margin-bottom: 20px;">
+                                <div class="dash-metric-row">
+                                    <span class="dash-metric-label">Log Transaksi</span>
+                                    <span id="client-total-trx" class="dash-metric-val">0</span>
+                                </div>
+                                <div class="dash-metric-row">
+                                    <span class="dash-metric-label">Volume Pengeluaran</span>
+                                    <span id="client-total-spent" class="dash-metric-val">Rp 0</span>
+                                </div>
+                            </div>
+                            <div style="border-top: var(--border-fluid); padding-top: 20px;">
+                                <span style="font-size: 0.8rem; font-weight: 900; text-transform: uppercase; margin-bottom: 10px; display:block; color: #fff;">Sesi Transaksi Aktif</span>
+                                <div id="client-active-order-log" class="dash-order-box">Belum ada pesanan aktif. Yuk mulai belanja di katalog!</div>
+                            </div>
+                            <button id="btn-logout" class="btn-danger">Keluar Sesi Akun (Logout)</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PANEL 2: KATALOG PANEL MULTI-TAB -->
+            <div id="panel-katalog" class="panel-layer-core hidden">
+                <div class="catalog-subnav">
+                    <button class="subnav-btn active" id="btn-tab-robux">Katalog Robux</button>
+                    <button class="subnav-btn" id="btn-tab-premium">Produk Premium Crown</button>
+                    <button class="subnav-btn" id="btn-tab-history">Riwayat Pemesanan</button>
+                </div>
+
+                <!-- CONTENT TAB 1: ROBUX DISTRIBUSI -->
+                <div id="content-tab-robux">
+                    <div class="card-fluid-modern">
+                        <h2>Katalog Distribusi</h2>
+                        <div class="inputs-flex-row">
+                            <div class="input-group-modern" style="margin-bottom:0;">
+                                <label>Volume Robux Mandiri (Kustom)</label>
+                                <input type="number" id="order-qty-robux" class="input-core" min="25" placeholder="Mau beli berapa...">
+                            </div>
+                            <div class="input-group-modern" style="margin-bottom:0;">
+                                <label>ID Target (Username Roblox)</label>
+                                <input type="text" id="order-roblox-user" class="input-core" placeholder="Nama Akun Roblox...">
+                                <div class="username-suggestions" id="box-suggestions-robux"></div>
+                            </div>
+                        </div>
+                        <div id="catalog-live-calc" class="live-calc-display">Estimasi Biaya Hemat (-2%): <strong style="color:#fff">IDR 0</strong></div>
+                        <button id="btn-submit-catalog-form" class="btn-modern" style="width: 100%;">Buat Dokumen Invoice</button>
+                    </div>
+
+                    <div class="catalog-sub-title">Paket Distribusi Kilat (Geser Kiri-Kanan)</div>
+                    <div class="horizontal-scroll-container">
+                        <div class="product-preset-card" data-robux="25">
+                            <div class="discount-badge">2% OFF</div>
+                            <div class="preset-robux-title"><img src="robux.jpeg" class="robux-icon">25</div>
+                            <div class="preset-price-sub">IDR 3.675</div>
+                        </div>
+                        <div class="product-preset-card" data-robux="50">
+                            <div class="discount-badge">2% OFF</div>
+                            <div class="preset-robux-title"><img src="robux.jpeg" class="robux-icon">50</div>
+                            <div class="preset-price-sub">IDR 7.350</div>
+                        </div>
+                        <div class="product-preset-card" data-robux="100">
+                            <div class="discount-badge">2% OFF</div>
+                            <div class="preset-robux-title"><img src="robux.jpeg" class="robux-icon">100</div>
+                            <div class="preset-price-sub">IDR 14.700</div>
+                        </div>
+                        <div class="product-preset-card" data-robux="250">
+                            <div class="discount-badge">2% OFF</div>
+                            <div class="preset-robux-title"><img src="robux.jpeg" class="robux-icon">250</div>
+                            <div class="preset-price-sub">IDR 36.750</div>
+                        </div>
+                        <div class="product-preset-card" data-robux="500">
+                            <div class="discount-badge">2% OFF</div>
+                            <div class="preset-robux-title"><img src="robux.jpeg" class="robux-icon">500</div>
+                            <div class="preset-price-sub">IDR 73.500</div>
+                        </div>
+                        <div class="product-preset-card" data-robux="1000">
+                            <div class="discount-badge">2% OFF</div>
+                            <div class="preset-robux-title"><img src="robux.jpeg" class="robux-icon">1000</div>
+                            <div class="preset-price-sub">IDR 147.000</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CONTENT TAB 2: PRODUK PREMIUM (EXCLUSIVES) -->
+                <div id="content-tab-premium" class="hidden">
+                    <div class="card-fluid-modern">
+                        <h2>Koleksi Aset Eksklusif Crown</h2>
+                        <div class="input-group-modern" style="margin-bottom:0;">
+                            <label>ID Target Pengiriman (Username Roblox)</label>
+                            <input type="text" id="order-premium-user" class="input-core" placeholder="Masukkan Username Penerima...">
+                            <div class="username-suggestions" id="box-suggestions-premium"></div>
+                        </div>
+                    </div>
+
+                    <div class="asset-instruction-card">
+                        <h4>Aturan Perdagangan Item Langka</h4>
+                        <p>Pastikan kamu menyediakan item penukar yang berumur **lebih dari 7 hari di dalam server** agar proses transfer item eksklusif berjalan aman tanpa kendala.</p>
+                    </div>
+
+                    <div class="exclusive-assets-grid">
+                        <div class="asset-item-card" data-asset-name="8 Bit Crown" data-asset-price="2450000">
+                            <div class="asset-img-frame"><img src="crown.jpeg" alt="Crown Asset"></div>
+                            <div class="asset-card-details">
+                                <div class="asset-card-title">8 Bit Crown</div>
+                                <div class="asset-card-price">IDR 2.450.000</div>
+                                <button class="btn-modern buy-asset-trigger" style="width:100%;">Ambil Item Ini</button>
+                            </div>
+                        </div>
+                        <div class="asset-item-card" data-asset-name="8 Bit HP Bar" data-asset-price="950000">
+                            <div class="asset-img-frame"><img src="hp.jpeg" alt="HP Bar Asset"></div>
+                            <div class="asset-card-details">
+                                <div class="asset-card-title">8 Bit HP Bar</div>
+                                <div class="asset-card-price">IDR 950.000</div>
+                                <button class="btn-modern buy-asset-trigger" style="width:100%;">Ambil Item Ini</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CONTENT TAB 3: RIWAYAT TRANSAKSI -->
+                <div id="content-tab-history" class="hidden">
+                    <div class="card-fluid-modern">
+                        <h2>Riwayat Struk Pembelian</h2>
+                        <div id="history-empty-notice" style="text-align:center; color:#666; padding: 20px 0;">
+                            Belum ada transaksi terekam pada sesi ini.
+                        </div>
+                        <div id="history-receipt-container"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PANEL 3: CONFIRMATION PRE-INVOICE -->
+            <div id="panel-konfirmasi" class="panel-layer-core hidden">
+                <div class="confirmation-box-fluid">
+                    <h2 style="font-size: 1.5rem; font-weight: 900; text-align:center; margin-bottom: 30px; text-transform: uppercase; letter-spacing: 1px;">Validasi Dokumen</h2>
+                    
+                    <div class="invoice-rows-wrapper">
+                        <div class="invoice-row-line">
+                            <span style="color: #888;">Node Pembeli</span>
+                            <span id="invoice-buyer-id" style="font-weight: 800;">-</span>
+                        </div>
+                        <div class="invoice-row-line">
+                            <span style="color: #888;">Penerima (Roblox)</span>
+                            <span id="invoice-roblox-id" style="font-weight: 800;">-</span>
+                        </div>
+                        <div class="invoice-row-line" id="invoice-row-base-qty">
+                            <span style="color: #888;">Robux Murni</span>
+                            <span><img src="robux.jpeg" class="robux-icon"><span id="invoice-base-qty" style="font-weight: 800;">0</span></span>
+                        </div>
+                        <div class="invoice-row-line" id="invoice-row-tax-qty">
+                            <span style="color: #888;">Beban Pajak Server (+30%)</span>
+                            <span><img src="robux.jpeg" class="robux-icon"><span id="invoice-tax-qty" style="font-weight: 800;">0</span></span>
+                        </div>
+                        <div class="invoice-row-line grand-total">
+                            <span>Harga Akhir (-2%)</span>
+                            <span id="invoice-grand-total">IDR 0</span>
+                        </div>
+                    </div>
+
+                    <div class="gamepass-notice-card" id="gamepass-instruction-wrapper">
+                        <h4>Pengaturan Harga Gamepass</h4>
+                        <p>Atur harga item Gamepass di akun Roblox kamu tepat pada angka berikut:</p>
+                        <div class="exact-nominal-display">WAJIB SET: <span id="invoice-gamepass-target">0</span> R$</div>
+                        <div class="critical-warning-note">Perhatian Penting: Angka di atas wajib disamakan agar saldo tidak hangus atau tertahan di server Roblox.</div>
+                    </div>
+
+                    <div style="display:flex; gap: 15px; flex-wrap: wrap;">
+                        <button id="btn-cancel-invoice" class="btn-modern-secondary" style="flex:1; min-width:130px;">Kembali</button>
+                        <button id="btn-approve-invoice" class="btn-modern" style="flex:2; min-width:200px;">Setuju & Bayar Sekarang</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PANEL 4: QRIS PAYMENT SCREEN -->
+            <div id="panel-pembayaran" class="panel-layer-core hidden">
+                <div class="payment-box-fluid">
+                    <h2 style="font-size: 1.5rem; font-weight:900; text-transform: uppercase; letter-spacing: 1px;">Gerbang Transaksi (QRIS)</h2>
+                    <p style="font-size: 0.9rem; color: #888; margin-top: 8px; font-weight: 600;">Silakan scan menggunakan e-wallet / banking kesayanganmu.</p>
+                    
+                    <div class="qris-graphic-container"><img src="qrs.jpeg" alt="QRIS Core Database"></div>
+                    <div style="font-size: 0.8rem; color: #888; text-transform: uppercase; font-weight: 800; letter-spacing: 1px;">Jumlah yang Harus Dibayar</div>
+                    <div id="payment-final-price" class="payment-invoice-amount">IDR 0</div>
+
+                    <p style="font-size: 0.9rem; color: #999; line-height: 1.6; margin-bottom: 25px; font-weight: 500;">
+                        Selesaikan transaksi pengiriman uang terlebih dahulu, kemudian klik tombol "Eksekusi Bukti" untuk meneruskan konfirmasi rapi langsung ke WA Admin.
+                    </p>
+
+                    <div style="display: flex; gap: 15px;">
+                        <button id="btn-back-from-payment" class="btn-modern-secondary" style="flex:1;">Kembali</button>
+                        <button id="btn-execute-payment-wa" class="btn-modern" style="flex:2;">Eksekusi Bukti</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PANEL 5: REPORT PANEL (TERMINAL MENU) -->
+            <div id="panel-lapor" class="panel-layer-core hidden">
+                <div class="card-fluid-modern">
+                    <h2>Terminal Keluhan Bantuan</h2>
+                    <p style="font-size: 0.9rem; color: #999; line-height: 1.6; margin-bottom: 25px; font-weight: 500;">
+                        Hubungi admin jika kamu mendapati kendala jaringan, transaksi macet, atau ada bug sistem aplikasi.
+                    </p>
+                    <div class="input-group-modern">
+                        <label>Pesan Masalah</label>
+                        <textarea id="report-message-body" class="textarea-modern" placeholder="Tulis keluhanmu di sini secara santai saja..."></textarea>
+                    </div>
+                    <button id="btn-dispatch-report-wa" class="btn-modern" style="width: 100%;">Kirim Laporan via WA</button>
+                </div>
+            </div>
+
+        </div>
+
+        <footer>
+            <p>GASIMA OS ENGINE &copy; 2026. ENCRYPTED & SECURED.</p>
+        </footer>
+    </div>
+
+    <!-- MAIN JAVASCRIPT CONTROLLER CORE ENGINE -->
+    <script>
+        const CORE_STATE = {
+            viewScreen: 'loading', activePanel: 'home',
+            profile: { name: '', trxCount: 0, spentValue: 0 },
+            cart: { isAsset: false, baseQty: 0, taxQty: 0, finalInvoicePrice: 0, assetLabel: '', robloxUserTarget: '' },
+            savedUsernames: [], 
+            historyLog: []
+        };
+
+        const MEDIA_STATE = { audioFiles: ['1.mp3', '2.mp3', '4.mp3'], currentTrackIndex: 0 };
+
+        const DOM = {
+            loadingScreen: document.getElementById('loading-screen'),
+            loadingBarCore: document.getElementById('loading-bar-core'),
+            loadingTextNode: document.getElementById('loading-text-node'),
+            loginScreen: document.getElementById('login-screen'),
+            regUserName: document.getElementById('reg-user-name'),
+            btnExecuteLogin: document.getElementById('btn-execute-login'),
+            instructionModal: document.getElementById('instruction-modal'),
+            btnDismissHandbook: document.getElementById('btn-dismiss-handbook'),
+            coreAudioPlayer: document.getElementById('core-audio-player'),
+            adSlides: document.querySelectorAll('.ad-slide'),
+            
+            discordModal: document.getElementById('discord-modal'),
+            triggerDiscordPopup: document.getElementById('trigger-discord-popup'),
+            btnCopyDiscordAction: document.getElementById('btn-copy-discord-action'),
+            discordTagField: document.getElementById('discord-tag-field'),
+            btnCloseDiscordModal: document.getElementById('btn-close-discord-modal'),
+            
+            triggerToggleMore: document.getElementById('trigger-toggle-more'),
+            aiFrameDropdown: document.getElementById('ai-frame-dropdown'),
+
+            waModal: document.getElementById('wa-modal'),
+            triggerWaPopup: document.getElementById('trigger-wa-popup'),
+            btnGotoWaChannel: document.getElementById('btn-goto-wa-channel'),
+            btnCloseWaModal: document.getElementById('btn-close-wa-modal'),
+
+            mainApplicationFrame: document.getElementById('main-application-frame'),
+            btnLogout: document.getElementById('btn-logout'),
+            homeDisplayName: document.getElementById('home-display-name'),
+            
+            dockHome: document.getElementById('dock-home'),
+            dockKatalog: document.getElementById('dock-katalog'),
+            dockLapor: document.getElementById('dock-lapor'),
+            
+            panelHome: document.getElementById('panel-home'),
+            panelKatalog: document.getElementById('panel-katalog'),
+            panelKonfirmasi: document.getElementById('panel-konfirmasi'),
+            panelPembayaran: document.getElementById('panel-pembayaran'),
+            panelLapor: document.getElementById('panel-lapor'),
+            
+            clientProfileName: document.getElementById('client-profile-name'),
+            clientTotalTrx: document.getElementById('client-total-trx'),
+            clientTotalSpent: document.getElementById('client-total-spent'),
+            clientActiveOrderLog: document.getElementById('client-active-order-log'),
+            
+            orderQtyRobux: document.getElementById('order-qty-robux'),
+            orderRobloxUser: document.getElementById('order-roblox-user'),
+            orderPremiumUser: document.getElementById('order-premium-user'),
+            catalogLiveCalc: document.getElementById('catalog-live-calc'),
+            btnSubmitCatalogForm: document.getElementById('btn-submit-catalog-form'),
+            presetProductCards: document.querySelectorAll('.product-preset-card'),
+            assetBuyTriggers: document.querySelectorAll('.buy-asset-trigger'),
+            
+            btnTabRobux: document.getElementById('btn-tab-robux'),
+            btnTabPremium: document.getElementById('btn-tab-premium'),
+            btnTabHistory: document.getElementById('btn-tab-history'),
+            contentTabRobux: document.getElementById('content-tab-robux'),
+            contentTabPremium: document.getElementById('content-tab-premium'),
+            contentTabHistory: document.getElementById('content-tab-history'),
+            historyEmptyNotice: document.getElementById('history-empty-notice'),
+            historyReceiptContainer: document.getElementById('history-receipt-container'),
+            
+            boxSuggestionsRobux: document.getElementById('box-suggestions-robux'),
+            boxSuggestionsPremium: document.getElementById('box-suggestions-premium'),
+            
+            invoiceBuyerId: document.getElementById('invoice-buyer-id'),
+            invoiceRobloxId: document.getElementById('invoice-roblox-id'),
+            invoiceBaseQty: document.getElementById('invoice-base-qty'),
+            invoiceTaxQty: document.getElementById('invoice-tax-qty'),
+            invoiceGrandTotal: document.getElementById('invoice-grand-total'),
+            invoiceGamepassTarget: document.getElementById('invoice-gamepass-target'),
+            invoiceRowBaseQty: document.getElementById('invoice-row-base-qty'),
+            invoiceRowTaxQty: document.getElementById('invoice-row-tax-qty'),
+            gamepassInstructionWrapper: document.getElementById('gamepass-instruction-wrapper'),
+            btnCancelInvoice: document.getElementById('btn-cancel-invoice'),
+            btnApproveInvoice: document.getElementById('btn-approve-invoice'),
+            
+            paymentFinalPrice: document.getElementById('payment-final-price'),
+            btnBackFromPayment: document.getElementById('btn-back-from-payment'),
+            btnExecutePaymentWa: document.getElementById('btn-execute-payment-wa'),
+            
+            reportMessageBody: document.getElementById('report-message-body'),
+            btnDispatchReportWa: document.getElementById('btn-dispatch-report-wa')
+        };
+
+        const HOTLINE_PHONE = "6282190691751";
+        const WA_CHANNEL_URL = "https://whatsapp.com/channel/0029VbCOgTBHAdNMcNBWCv1C";
+
+        // TOAST ENGINE (ANTI-CRASH NOTIFICATION)
+        function showToastMessage(text) {
+            const container = document.getElementById('toast-container');
+            if(!container) return;
+            const toast = document.createElement('div');
+            toast.className = 'toast-card';
+            toast.innerText = text;
+            container.appendChild(toast);
+            setTimeout(() => { toast.style.opacity = '0'; setTimeout(() => toast.remove(), 400); }, 3500);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            try {
+                loadChromeDataStore();
+                executeLoadingProgress();
+                initAdSlider();
+                renderUsernameSuggestions();
+            } catch(err) {
+                console.error("Initialization failure recovery:", err);
+            }
+        });
+
+        function loadChromeDataStore() {
+            try {
+                const cacheUser = localStorage.getItem('g2_user_session');
+                const cacheCart = localStorage.getItem('g2_cart_state');
+                const cacheNav = localStorage.getItem('g2_nav_routing');
+                const cacheNames = localStorage.getItem('g2_saved_names');
+                const cacheHistory = localStorage.getItem('g2_history_log');
+                
+                if (cacheUser) CORE_STATE.profile = JSON.parse(cacheUser);
+                if (cacheCart) CORE_STATE.cart = JSON.parse(cacheCart);
+                if (cacheNames) CORE_STATE.savedUsernames = JSON.parse(cacheNames);
+                if (cacheHistory) CORE_STATE.historyLog = JSON.parse(cacheHistory);
+                if (cacheNav) {
+                    const parsedNav = JSON.parse(cacheNav);
+                    CORE_STATE.viewScreen = parsedNav.viewScreen || 'loading';
+                    CORE_STATE.activePanel = parsedNav.activePanel || 'home';
+                }
+            } catch(e) {
+                console.warn("Storage broken, clearing out logs to prevent lockups", e);
+                localStorage.clear();
+            }
+        }
+
+        function syncChromeDataStore() {
+            try {
+                localStorage.setItem('g2_user_session', JSON.stringify(CORE_STATE.profile));
+                localStorage.setItem('g2_cart_state', JSON.stringify(CORE_STATE.cart));
+                localStorage.setItem('g2_saved_names', JSON.stringify(CORE_STATE.savedUsernames));
+                localStorage.setItem('g2_history_log', JSON.stringify(CORE_STATE.historyLog));
+                localStorage.setItem('g2_nav_routing', JSON.stringify({ viewScreen: CORE_STATE.viewScreen, activePanel: CORE_STATE.activePanel }));
+            } catch(e) {
+                console.error("Storage sync failed", e);
+            }
+        }
+
+        function executeLoadingProgress() {
+            const duration = 16000; 
+            const start = performance.now();
+            
+            const textUpdates = [
+                { time: 2000, txt: "mengunduh modul gaya visual.." },
+                { time: 5000, txt: "menghubungkan gerbang qris database.." },
+                { time: 9000, txt: "memuat enkripsi riwayat lunas.." },
+                { time: 13000, txt: "sinkronisasi node selesai!" }
+            ];
+
+            const timer = setInterval(() => {
+                const elapsed = performance.now() - start;
+                const progress = Math.min((elapsed / duration) * 100, 100);
+                DOM.loadingBarCore.style.width = progress + '%';
+                
+                textUpdates.forEach(item => {
+                    if (elapsed >= item.time) DOM.loadingTextNode.innerText = item.txt;
+                });
+
+                if (progress >= 100) {
+                    clearInterval(timer);
+                    terminateLoadingOverlay();
+                }
+            }, 40);
+        }
+
+        function terminateLoadingOverlay() {
+            DOM.loadingScreen.classList.add('hidden');
+            if (CORE_STATE.profile.name) {
+                CORE_STATE.viewScreen = 'app';
+                DOM.mainApplicationFrame.classList.remove('hidden');
+                refreshDashboardDOM();
+                switchActivePanel(CORE_STATE.activePanel);
+                DOM.instructionModal.classList.remove('hidden'); 
+                startAudioPlaylist();
+            } else {
+                CORE_STATE.viewScreen = 'login';
+                DOM.loginScreen.classList.remove('hidden');
+            }
+        }
+
+        function startAudioPlaylist() {
+            try {
+                DOM.coreAudioPlayer.src = MEDIA_STATE.audioFiles[MEDIA_STATE.currentTrackIndex];
+                const playPromise = DOM.coreAudioPlayer.play();
+                if (playPromise !== undefined) {
+                    playPromise.catch(() => console.log("Audio waiting for core click interaction gesture"));
+                }
+                DOM.coreAudioPlayer.onended = () => {
+                    MEDIA_STATE.currentTrackIndex = (MEDIA_STATE.currentTrackIndex + 1) % MEDIA_STATE.audioFiles.length;
+                    DOM.coreAudioPlayer.src = MEDIA_STATE.audioFiles[MEDIA_STATE.currentTrackIndex];
+                    DOM.coreAudioPlayer.play().catch(err => console.log(err));
+                };
+            } catch(err) {
+                console.log("Audio playback structure bypassed", err);
+            }
+        }
+
+        function initAdSlider() {
+            let currentAdIndex = 0;
+            if(DOM.adSlides.length === 0) return;
+            setInterval(() => {
+                DOM.adSlides[currentAdIndex].classList.remove('active-ad');
+                currentAdIndex = (currentAdIndex + 1) % DOM.adSlides.length;
+                DOM.adSlides[currentAdIndex].classList.add('active-ad');
+            }, 4000);
+        }
+
+        DOM.triggerToggleMore.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const display = DOM.aiFrameDropdown.style.display;
+            DOM.aiFrameDropdown.style.display = display === 'block' ? 'none' : 'block';
+        });
+        document.addEventListener('click', () => { DOM.aiFrameDropdown.style.display = 'none'; });
+
+        function saveUsernameToMemory(name) {
+            const clean = name.trim().replace(/[^\w]/g, '');
+            if(clean && !CORE_STATE.savedUsernames.includes(clean)) {
+                CORE_STATE.savedUsernames.push(clean);
+                if(CORE_STATE.savedUsernames.length > 5) CORE_STATE.savedUsernames.shift();
+                syncChromeDataStore();
+                renderUsernameSuggestions();
+            }
+        }
+
+        function renderUsernameSuggestions() {
+            DOM.boxSuggestionsRobux.innerHTML = '';
+            DOM.boxSuggestionsPremium.innerHTML = '';
+            
+            if(CORE_STATE.savedUsernames.length === 0) return;
+
+            CORE_STATE.savedUsernames.forEach(username => {
+                const badgeRobux = document.createElement('span');
+                badgeRobux.className = 'suggestion-badge';
+                badgeRobux.innerText = username;
+                badgeRobux.addEventListener('click', () => { DOM.orderRobloxUser.value = username; calculateCatalogRealtimeBill(); });
+                DOM.boxSuggestionsRobux.appendChild(badgeRobux);
+
+                const badgePremium = document.createElement('span');
+                badgePremium.className = 'suggestion-badge';
+                badgePremium.innerText = username;
+                badgePremium.addEventListener('click', () => { DOM.orderPremiumUser.value = username; });
+                DOM.boxSuggestionsPremium.appendChild(badgePremium);
+            });
+        }
+
+        DOM.btnExecuteLogin.addEventListener('click', () => {
+            const validationName = DOM.regUserName.value.trim().replace(/[^\w\s]/g, '');
+            if (!validationName) { showToastMessage('Identitas node dilarang kosong atau simbol.'); return; }
+            
+            CORE_STATE.profile.name = validationName;
+            CORE_STATE.viewScreen = 'app';
+            CORE_STATE.activePanel = 'home';
+            syncChromeDataStore();
+            
+            DOM.loginScreen.classList.add('hidden');
+            DOM.mainApplicationFrame.classList.remove('hidden');
+            refreshDashboardDOM();
+            switchActivePanel('home');
+            DOM.instructionModal.classList.remove('hidden');
+            startAudioPlaylist();
+            showToastMessage(`Akses Diberikan. Selamat Datang ${validationName}!`);
+        });
+
+        DOM.btnLogout.addEventListener('click', () => {
+            if(confirm("Hapus semua memori login dan bersihkan histori sesi?")){
+                localStorage.clear();
+                location.reload();
+            }
+        });
+
+        DOM.btnDismissHandbook.addEventListener('click', () => {
+            DOM.instructionModal.classList.add('hidden');
+            if(DOM.coreAudioPlayer.paused) { DOM.coreAudioPlayer.play().catch(e=>console.log(e)); }
+        });
+        
+        DOM.triggerDiscordPopup.addEventListener('click', () => DOM.discordModal.classList.remove('hidden'));
+        DOM.btnCloseDiscordModal.addEventListener('click', () => DOM.discordModal.classList.add('hidden'));
+        DOM.btnCopyDiscordAction.addEventListener('click', () => {
+            DOM.discordTagField.select(); 
+            navigator.clipboard.writeText(DOM.discordTagField.value);
+            DOM.btnCopyDiscordAction.innerText = "COPIED"; 
+            showToastMessage('ID Discord tersalin ke clipboard!');
+            setTimeout(() => DOM.btnCopyDiscordAction.innerText = "Salin", 2000);
+        });
+
+        DOM.triggerWaPopup.addEventListener('click', () => DOM.waModal.classList.remove('hidden'));
+        DOM.btnCloseWaModal.addEventListener('click', () => DOM.waModal.classList.add('hidden'));
+        DOM.btnGotoWaChannel.addEventListener('click', () => { window.open(WA_CHANNEL_URL, '_blank'); DOM.waModal.classList.add('hidden'); });
+
+        function switchCatalogTab(tab) {
+            DOM.btnTabRobux.classList.remove('active'); DOM.btnTabPremium.classList.remove('active'); DOM.btnTabHistory.classList.remove('active');
+            DOM.contentTabRobux.classList.add('hidden'); DOM.contentTabPremium.classList.add('hidden'); DOM.contentTabHistory.classList.add('hidden');
+
+            if(tab === 'robux') { DOM.btnTabRobux.classList.add('active'); DOM.contentTabRobux.classList.remove('hidden'); }
+            else if(tab === 'premium') { DOM.btnTabPremium.classList.add('active'); DOM.contentTabPremium.classList.remove('hidden'); }
+            else if(tab === 'history') { DOM.btnTabHistory.classList.add('active'); DOM.contentTabHistory.classList.remove('hidden'); renderHistoryReceipts(); }
+        }
+
+        DOM.btnTabRobux.addEventListener('click', () => switchCatalogTab('robux'));
+        DOM.btnTabPremium.addEventListener('click', () => switchCatalogTab('premium'));
+        DOM.btnTabHistory.addEventListener('click', () => switchCatalogTab('history'));
+
+        function switchActivePanel(targetID) {
+            CORE_STATE.activePanel = targetID;
+            syncChromeDataStore();
+            document.querySelectorAll('.panel-layer-core').forEach(pane => pane.classList.add('hidden'));
+            DOM.dockHome.classList.remove('active'); DOM.dockKatalog.classList.remove('active'); DOM.dockLapor.classList.remove('active');
+
+            if (targetID === 'home') { DOM.panelHome.classList.remove('hidden'); DOM.dockHome.classList.add('active'); } 
+            else if (targetID === 'katalog') { DOM.panelKatalog.classList.remove('hidden'); DOM.dockKatalog.classList.add('active'); calculateCatalogRealtimeBill(); } 
+            else if (targetID === 'konfirmasi') { DOM.panelKonfirmasi.classList.remove('hidden'); buildConfirmationReceiptDOM(); } 
+            else if (targetID === 'pembayaran') { DOM.panelPembayaran.classList.remove('hidden'); DOM.paymentFinalPrice.innerText = `IDR ${CORE_STATE.cart.finalInvoicePrice.toLocaleString('id-ID')}`; } 
+            else if (targetID === 'lapor') { DOM.panelLapor.classList.remove('hidden'); DOM.dockLapor.classList.add('active'); }
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        DOM.dockHome.addEventListener('click', () => switchActivePanel('home'));
+        DOM.dockKatalog.addEventListener('click', () => switchActivePanel('katalog'));
+        DOM.dockLapor.addEventListener('click', () => switchActivePanel('lapor'));
+
+        function refreshDashboardDOM() {
+            const currentName = CORE_STATE.profile.name || "GUEST NODE";
+            DOM.homeDisplayName.innerText = currentName.toUpperCase();
+            DOM.clientProfileName.innerText = `NODE: ${currentName.toUpperCase()}`;
+            DOM.clientTotalTrx.innerText = CORE_STATE.profile.trxCount;
+            DOM.clientTotalSpent.innerText = `IDR ${CORE_STATE.profile.spentValue.toLocaleString('id-ID')}`;
+            
+            if (CORE_STATE.cart && CORE_STATE.cart.finalInvoicePrice > 0) {
+                if (CORE_STATE.cart.isAsset) {
+                    DOM.clientActiveOrderLog.innerHTML = `<strong style="color:#fff">Target ID:</strong> ${CORE_STATE.cart.robloxUserTarget}<br><strong style="color:#fff">Barang:</strong> Aset Premium (${CORE_STATE.cart.assetLabel})<br><strong style="color:#fff">Nilai:</strong> IDR ${CORE_STATE.cart.finalInvoicePrice.toLocaleString('id-ID')}`;
+                } else {
+                    DOM.clientActiveOrderLog.innerHTML = `<strong style="color:#fff">Target ID:</strong> ${CORE_STATE.cart.robloxUserTarget}<br><strong style="color:#fff">Barang:</strong> ${CORE_STATE.cart.baseQty} Robux<br><strong style="color:#fff">Nilai:</strong> IDR ${CORE_STATE.cart.finalInvoicePrice.toLocaleString('id-ID')}`;
+                }
+            } else { DOM.clientActiveOrderLog.innerText = "Belum ada pesanan berjalan saat ini."; }
+        }
+
+        DOM.orderQtyRobux.addEventListener('input', () => { 
+            DOM.presetProductCards.forEach(card => card.classList.remove('selected')); 
+            calculateCatalogRealtimeBill(); 
+        });
+
+        function calculateCatalogRealtimeBill() {
+            const rawQty = Math.abs(parseInt(DOM.orderQtyRobux.value)) || 0;
+            const discountedCost = Math.ceil((rawQty * 150) * 0.98); 
+            DOM.catalogLiveCalc.innerHTML = `Estimasi Biaya Hemat (-2%): <strong style="color:#fff">IDR ${discountedCost.toLocaleString('id-ID')}</strong>`;
+        }
+
+        DOM.presetProductCards.forEach(element => {
+            element.addEventListener('click', () => {
+                DOM.presetProductCards.forEach(c => c.classList.remove('selected'));
+                element.classList.add('selected');
+                DOM.orderQtyRobux.value = element.getAttribute('data-robux');
+                calculateCatalogRealtimeBill();
+            });
+        });
+
+        DOM.btnSubmitCatalogForm.addEventListener('click', () => {
+            const qtyParsed = Math.abs(parseInt(DOM.orderQtyRobux.value)) || 0;
+            const targetUser = DOM.orderRobloxUser.value.trim().replace(/[^\w]/g, '');
+            
+            if (qtyParsed < 25) { showToastMessage('Sistem Menolak: Minimal pemesanan adalah 25 Robux.'); return; }
+            if (!targetUser) { showToastMessage('Sistem Menolak: Username Roblox target wajib diisi.'); return; }
+
+            saveUsernameToMemory(targetUser);
+            const taxVal = Math.ceil(qtyParsed * 0.30);
+            
+            CORE_STATE.cart = { 
+                isAsset: false, 
+                baseQty: qtyParsed, 
+                taxQty: qtyParsed + taxVal, 
+                finalInvoicePrice: Math.ceil((qtyParsed * 150) * 0.98), 
+                assetLabel: '', 
+                robloxUserTarget: targetUser 
+            };
+            
+            syncChromeDataStore(); 
+            refreshDashboardDOM(); 
+            switchActivePanel('konfirmasi');
+        });
+
+        DOM.assetBuyTriggers.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const parent = e.target.closest('.asset-item-card');
+                if(!parent) return;
+                const assetName = parent.getAttribute('data-asset-name');
+                const assetPrice = parseInt(parent.getAttribute('data-asset-price')) || 0;
+                const targetUser = DOM.orderPremiumUser.value.trim().replace(/[^\w]/g, '');
+                
+                if (!targetUser) { 
+                    showToastMessage('Wajib input nama Roblox penerima sebelum memilih aset premium!'); 
+                    DOM.orderPremiumUser.focus(); 
+                    return; 
+                }
+
+                saveUsernameToMemory(targetUser);
+                CORE_STATE.cart = { isAsset: true, baseQty: 0, taxQty: 0, finalInvoicePrice: assetPrice, assetLabel: assetName, robloxUserTarget: targetUser };
+                syncChromeDataStore(); refreshDashboardDOM(); switchActivePanel('konfirmasi');
+            });
+        });
+
+        function buildConfirmationReceiptDOM() {
+            const orderState = CORE_STATE.cart;
+            DOM.invoiceBuyerId.innerText = CORE_STATE.profile.name;
+            DOM.invoiceRobloxId.innerText = orderState.robloxUserTarget;
+            DOM.invoiceGrandTotal.innerText = `IDR ${orderState.finalInvoicePrice.toLocaleString('id-ID')}`;
+
+            if (orderState.isAsset) {
+                DOM.invoiceRowBaseQty.classList.add('hidden'); 
+                DOM.invoiceRowTaxQty.classList.add('hidden'); 
+                DOM.gamepassInstructionWrapper.classList.add('hidden');
+            } else {
+                DOM.invoiceRowBaseQty.classList.remove('hidden'); 
+                DOM.invoiceRowTaxQty.classList.remove('hidden'); 
+                DOM.gamepassInstructionWrapper.classList.remove('hidden');
+                DOM.invoiceBaseQty.innerText = orderState.baseQty.toLocaleString('id-ID');
+                DOM.invoiceTaxQty.innerText = (orderState.taxQty - orderState.baseQty).toLocaleString('id-ID');
+                DOM.invoiceGamepassTarget.innerText = orderState.taxQty.toLocaleString('id-ID');
+            }
+        }
+
+        DOM.btnCancelInvoice.addEventListener('click', () => switchActivePanel('katalog'));
+        DOM.btnApproveInvoice.addEventListener('click', () => switchActivePanel('pembayaran'));
+        DOM.btnBackFromPayment.addEventListener('click', () => switchActivePanel('konfirmasi'));
+
+        DOM.btnExecutePaymentWa.addEventListener('click', () => {
+            const trx = CORE_STATE.cart;
+            if(trx.finalInvoicePrice <= 0) { showToastMessage("Invoice kadaluarsa atau tidak valid."); return; }
+            
+            const dateString = new Date().toLocaleString('id-ID');
+            const uniqueInvoiceID = 'GSM-' + Math.floor(100000 + Math.random() * 900000);
+
+            const recordLog = {
+                invoiceId: uniqueInvoiceID,
+                date: dateString,
+                buyer: CORE_STATE.profile.name,
+                target: trx.robloxUserTarget,
+                isAsset: trx.isAsset,
+                assetLabel: trx.assetLabel,
+                baseQty: trx.baseQty,
+                taxQty: trx.taxQty,
+                price: trx.finalInvoicePrice
+            };
+            CORE_STATE.historyLog.push(recordLog);
+
+            let msg = `⚡ *PROSES PEMBAYARAN DISETUJUI* ⚡\n`;
+            msg += `============================\n`;
+            msg += `🧾 *INVOICE NO:* ${uniqueInvoiceID}\n`;
+            msg += `👤 *Node Pengirim:* ${CORE_STATE.profile.name} 😎\n`;
+            msg += `🎮 *Target ID Roblox:* ${trx.robloxUserTarget} 🕹️\n`;
+            msg += `----------------------------\n`;
+            if (trx.isAsset) { 
+                msg += `💎 *Produk:* Premium Asset Crown [${trx.assetLabel}] 👑\n`;
+                msg += `⚠️ *Note:* Syarat barang tumbal >7 hari aman terjamin.\n`;
+            } else { 
+                msg += `📦 *Produk:* ${trx.baseQty} Robux Murni 💰\n`;
+                msg += `⚙️ *Setup Gamepass:* ${trx.taxQty} Robux (Sudah Cover Pajak)\n`;
+            }
+            msg += `----------------------------\n`;
+            msg += `💵 *Total Tagihan:* IDR ${trx.finalInvoicePrice.toLocaleString('id-ID')} ✅\n`;
+            msg += `📊 *Status QRIS:* Sukses Dibayar / Menunggu Konfirmasi Validasi Admin ✨\n`;
+            msg += `============================\n`;
+            msg += `🚀 *GASIMA ENGINE AUTOMATION 2026*`;
+
+            CORE_STATE.profile.trxCount += 1; 
+            CORE_STATE.profile.spentValue += trx.finalInvoicePrice;
+            CORE_STATE.cart = { isAsset: false, baseQty: 0, taxQty: 0, finalInvoicePrice: 0, assetLabel: '', robloxUserTarget: '' };
+            
+            syncChromeDataStore(); 
+            refreshDashboardDOM();
+            
+            window.open(`https://api.whatsapp.com/send?phone=${HOTLINE_PHONE}&text=${encodeURIComponent(msg)}`, '_blank');
+            switchActivePanel('home');
+        });
+
+        DOM.btnDispatchReportWa.addEventListener('click', () => {
+            const report = DOM.reportMessageBody.value.trim();
+            if (!report) { showToastMessage('Kolom keluhan masih kosong.'); return; }
+            const msg = `🚨 *TRANSMISI KENDALA PELANGGAN* 🚨\n\n👤 *Nama Node:* ${CORE_STATE.profile.name}\n💬 *Log Masalah:* "${report}"\n\n📌 Mohon respon secepatnya pada antrean server admin.`;
+            DOM.reportMessageBody.value = '';
+            window.open(`https://api.whatsapp.com/send?phone=${HOTLINE_PHONE}&text=${encodeURIComponent(msg)}`, '_blank');
+        });
+
+        function renderHistoryReceipts() {
+            if(CORE_STATE.historyLog.length === 0) {
+                DOM.historyEmptyNotice.classList.remove('hidden');
+                DOM.historyReceiptContainer.innerHTML = '';
+                return;
+            }
+            DOM.historyEmptyNotice.classList.add('hidden');
+            DOM.historyReceiptContainer.innerHTML = '';
+
+            CORE_STATE.historyLog.forEach((log, index) => {
+                const elementHtml = `
+                    <div class="card-fluid-modern" style="background:#111;">
+                        <div class="receipt-ticket" id="receipt-target-${index}">
+                            <div class="receipt-header">
+                                <h4>GASIMA OFFICIAL RECEIPT</h4>
+                                <p>TRANSAKSI SECURE TOP-UP & ASSET</p>
+                                <p style="font-size:0.65rem; color:#444;">ID: ${log.invoiceId} | ${log.date}</p>
+                            </div>
+                            <div class="receipt-line"><span>BUYER NODE:</span><span>${log.buyer.toUpperCase()}</span></div>
+                            <div class="receipt-line"><span>TARGET ID:</span><span>${log.target.toUpperCase()}</span></div>
+                            <div class="receipt-line"><span>KATEGORI:</span><span>${log.isAsset ? 'PREMIUM ASSET' : 'ROBUX REGULER'}</span></div>
+                            ${log.isAsset ? 
+                                `<div class="receipt-line"><span>ITEM LABEL:</span><span>${log.assetLabel}</span></div>` : 
+                                `<div class="receipt-line"><span>VOLUME NET:</span><span>${log.baseQty} R$</span></div>
+                                 <div class="receipt-line"><span>SETUP GAMEPASS:</span><span>${log.taxQty} R$</span></div>`
+                            }
+                            <div class="receipt-line total-line"><span>TOTAL LUNAS:</span><span>IDR ${log.price.toLocaleString('id-ID')}</span></div>
+                            <div style="text-align:center; font-size:0.6rem; margin-top:15px; color:#555;">-- TERIMA KASIH TELAH BERBELANJA --</div>
+                        </div>
+                        <button class="btn-modern" onclick="downloadReceiptAsImage(${index})" style="width:100%; font-size:0.8rem; padding:10px;">Download Struk Asli (.PNG)</button>
+                    </div>
+                `;
+                DOM.historyReceiptContainer.insertAdjacentHTML('beforeend', elementHtml);
+            });
+        }
+
+        window.downloadReceiptAsImage = function(index) {
+            const element = document.getElementById(`receipt-target-${index}`);
+            if(!element) return;
+            showToastMessage("Mengekstrak struk kualitas tinggi...");
+            html2canvas(element, { scale: 2, useCORS: true }).then(canvas => {
+                const image = canvas.toDataURL("image/png");
+                const link = document.createElement('a');
+                link.download = `STRUK_GASIMA_${CORE_STATE.historyLog[index].invoiceId}.png`;
+                link.href = image;
+                link.click();
+            }).catch(e => {
+                showToastMessage("Gagal mendownload struk.");
+                console.error(e);
+            });
+        }
+    </script>
+</body>
+</html>
